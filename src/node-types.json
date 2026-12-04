@@ -16,10 +16,6 @@
           "named": true
         },
         {
-          "type": "comment",
-          "named": true
-        },
-        {
           "type": "field",
           "named": true
         },
@@ -48,11 +44,7 @@
           "named": true
         },
         {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
+          "type": "qualified",
           "named": true
         },
         {
@@ -60,7 +52,7 @@
           "named": true
         },
         {
-          "type": "record",
+          "type": "rune",
           "named": true
         },
         {
@@ -72,123 +64,19 @@
           "named": true
         },
         {
-          "type": "type_identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "binding",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "definition",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "field",
-          "named": true
-        },
-        {
-          "type": "group",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "integer",
-          "named": true
-        },
-        {
-          "type": "keyword",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "operator",
-          "named": true
-        },
-        {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
-          "named": true
-        },
-        {
-          "type": "quotation",
-          "named": true
-        },
-        {
-          "type": "record",
-          "named": true
-        },
-        {
-          "type": "stack_tail",
-          "named": true
-        },
-        {
-          "type": "string",
+          "type": "symbol",
           "named": true
         },
         {
           "type": "type_identifier",
+          "named": true
+        },
+        {
+          "type": "type_symbol",
+          "named": true
+        },
+        {
+          "type": "unit",
           "named": true
         }
       ]
@@ -239,11 +127,7 @@
           "named": true
         },
         {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
+          "type": "qualified",
           "named": true
         },
         {
@@ -251,7 +135,7 @@
           "named": true
         },
         {
-          "type": "record",
+          "type": "rune",
           "named": true
         },
         {
@@ -263,102 +147,19 @@
           "named": true
         },
         {
-          "type": "type_identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "keyword",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "method",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "field",
-          "named": true
-        },
-        {
-          "type": "group",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "integer",
-          "named": true
-        },
-        {
-          "type": "keyword",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "operator",
-          "named": true
-        },
-        {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
-          "named": true
-        },
-        {
-          "type": "quotation",
-          "named": true
-        },
-        {
-          "type": "record",
-          "named": true
-        },
-        {
-          "type": "stack_tail",
-          "named": true
-        },
-        {
-          "type": "string",
+          "type": "symbol",
           "named": true
         },
         {
           "type": "type_identifier",
+          "named": true
+        },
+        {
+          "type": "type_symbol",
+          "named": true
+        },
+        {
+          "type": "unit",
           "named": true
         }
       ]
@@ -370,7 +171,7 @@
     "fields": {}
   },
   {
-    "type": "place",
+    "type": "qualified",
     "named": true,
     "fields": {
       "name": {
@@ -378,85 +179,29 @@
         "required": true,
         "types": [
           {
+            "type": "field",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      },
+      "qualifier": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
             "named": true
           }
         ]
       }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "field",
-          "named": true
-        },
-        {
-          "type": "group",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "integer",
-          "named": true
-        },
-        {
-          "type": "keyword",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "operator",
-          "named": true
-        },
-        {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
-          "named": true
-        },
-        {
-          "type": "quotation",
-          "named": true
-        },
-        {
-          "type": "record",
-          "named": true
-        },
-        {
-          "type": "stack_tail",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "type_identifier",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -476,10 +221,6 @@
           "named": true
         },
         {
-          "type": "comment",
-          "named": true
-        },
-        {
           "type": "field",
           "named": true
         },
@@ -508,11 +249,7 @@
           "named": true
         },
         {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
+          "type": "qualified",
           "named": true
         },
         {
@@ -520,7 +257,7 @@
           "named": true
         },
         {
-          "type": "record",
+          "type": "rune",
           "named": true
         },
         {
@@ -532,90 +269,28 @@
           "named": true
         },
         {
+          "type": "symbol",
+          "named": true
+        },
+        {
           "type": "type_identifier",
+          "named": true
+        },
+        {
+          "type": "type_symbol",
+          "named": true
+        },
+        {
+          "type": "unit",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "record",
+    "type": "rune",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "array",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "field",
-          "named": true
-        },
-        {
-          "type": "group",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "integer",
-          "named": true
-        },
-        {
-          "type": "keyword",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "operator",
-          "named": true
-        },
-        {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
-          "named": true
-        },
-        {
-          "type": "quotation",
-          "named": true
-        },
-        {
-          "type": "record",
-          "named": true
-        },
-        {
-          "type": "stack_tail",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "type_identifier",
-          "named": true
-        }
-      ]
-    }
+    "fields": {}
   },
   {
     "type": "source_file",
@@ -631,19 +306,7 @@
           "named": true
         },
         {
-          "type": "binding",
-          "named": true
-        },
-        {
           "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "definition",
           "named": true
         },
         {
@@ -667,10 +330,6 @@
           "named": true
         },
         {
-          "type": "method",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -679,15 +338,7 @@
           "named": true
         },
         {
-          "type": "place",
-          "named": true
-        },
-        {
-          "type": "place_bind",
-          "named": true
-        },
-        {
-          "type": "place_set",
+          "type": "qualified",
           "named": true
         },
         {
@@ -695,7 +346,7 @@
           "named": true
         },
         {
-          "type": "record",
+          "type": "rune",
           "named": true
         },
         {
@@ -707,15 +358,23 @@
           "named": true
         },
         {
+          "type": "symbol",
+          "named": true
+        },
+        {
           "type": "type_identifier",
+          "named": true
+        },
+        {
+          "type": "type_symbol",
+          "named": true
+        },
+        {
+          "type": "unit",
           "named": true
         }
       ]
     }
-  },
-  {
-    "type": "\n",
-    "named": false
   },
   {
     "type": "#",
@@ -731,6 +390,14 @@
   },
   {
     "type": ")",
+    "named": false
+  },
+  {
+    "type": "*",
+    "named": false
+  },
+  {
+    "type": "**",
     "named": false
   },
   {
@@ -762,6 +429,10 @@
     "named": false
   },
   {
+    "type": "::",
+    "named": false
+  },
+  {
     "type": ";",
     "named": false
   },
@@ -786,6 +457,10 @@
     "named": false
   },
   {
+    "type": "?",
+    "named": false
+  },
+  {
     "type": "@",
     "named": false
   },
@@ -803,15 +478,17 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "doc_comment",
+    "named": true,
+    "extra": true
   },
   {
     "type": "field",
     "named": true
-  },
-  {
-    "type": "foreign",
-    "named": false
   },
   {
     "type": "identifier",
@@ -822,15 +499,11 @@
     "named": true
   },
   {
+    "type": "keyword",
+    "named": true
+  },
+  {
     "type": "number",
-    "named": true
-  },
-  {
-    "type": "place_bind",
-    "named": true
-  },
-  {
-    "type": "place_set",
     "named": true
   },
   {
@@ -842,19 +515,23 @@
     "named": true
   },
   {
+    "type": "symbol",
+    "named": true
+  },
+  {
     "type": "type_identifier",
     "named": true
   },
   {
-    "type": "{",
-    "named": false
+    "type": "type_symbol",
+    "named": true
+  },
+  {
+    "type": "unit",
+    "named": true
   },
   {
     "type": "|",
-    "named": false
-  },
-  {
-    "type": "}",
     "named": false
   },
   {

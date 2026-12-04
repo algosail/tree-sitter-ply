@@ -1,27 +1,26 @@
-; Scan order when reading Ply. Loud marks are rare boundaries.
+; Scan order when reading Ply v2. Loud marks are rare boundaries.
 ; Quotation brackets [] are the code/value boundary.
-; -- -> => and | shape a scheme, an equation, a constraint, or a row.
-; ~ ; - & # and a spaced = say which kind of declaration the line is.
-; The name after : is the word being defined. Parentheses, braces,
-; array angles, colons, and commas stay quiet so those marks can show.
+; -- -> => .. and | shape a scheme, a match arm, a constraint, or variants.
+; Runes (@ ~ ; == - * & # :: ** : = ?) mark declarations, variables, and checks.
+; Symbols (.name, .Type) name declarations, methods, fields, variables, and aliases.
+; Parentheses, array angles, qualifier colons, commas, and dots stay quiet.
 
+(doc_comment) @comment.doc
 (comment) @comment
 (string) @string
 (number) @number
 (integer) @number
 (boolean) @boolean
+(unit) @constant.builtin
 (keyword) @keyword
 (type_identifier) @type
+(type_symbol) @type
+(symbol) @function
 (stack_tail) @variable.special
 (field) @property
 (operator) @operator
+(rune) @keyword
 (identifier) @variable
-(definition name: (identifier) @variable @function)
-(method name: (identifier) @variable @function)
-(binding name: (identifier) @variable @function)
-(place name: (identifier) @variable @function)
-(place_set) @keyword
-(place_bind) @keyword
 
 [
   "["
@@ -29,27 +28,12 @@
 ] @punctuation.special
 
 [
-  "~"
-  ";"
-  "&"
-  "#"
-  "-"
-  "@"
-] @keyword
-
-"|" @operator
-
-[
   "("
   ")"
-  "{"
-  "}"
   "<"
   ">"
-  ":"
-  "="
   ","
   "."
 ] @punctuation
 
-(place "=" @keyword)
+(qualified ":" @punctuation)

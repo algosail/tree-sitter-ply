@@ -1,140 +1,130 @@
-// Highlight grammar. The Ply compiler accepts or rejects programs.
-// A word's name is the identifier after `:`. `foreign` may stand once
-// between the colon and the name. A class method's name is the
-// identifier before `(`. A colon inside `()` `[]` `{}` `<>` is a label,
-// not a definition. `[]` is a quotation, `{}` is a record, `<>` is an
-// array. `/name` and `+name` are the old field marks. `= name` declares
-// a place, `=name` writes its frame, and `=>name` binds one. A space
-// leaves `=` and `=>`. Outside `()`, `.` comments to the end of the
-// line. Inside `()`, `.` and `..` stay scheme syntax.
+// Highlight grammar for Ply v2. The Ply compiler accepts or rejects programs.
+// Whitespace and newlines are free everywhere. `/` and `//` comment to the end
+// of the line everywhere outside string literals. Declaration names, class
+// methods, field labels, variable targets, and import aliases start with `.`.
+// `()` groups schemes and lists, `[]` is a quotation or match block, and `<>`
+// is an array or check picture. `name>>` / `Ctor>>` read a field or unpack a
+// constructor; `>>name` replaces a field.
+
+const DEC = /[0-9](?:_?[0-9])*/;
+const BIN = /0[bB][01](?:_?[01])*/;
+const OCT = /0[oO][0-7](?:_?[0-7])*/;
+const HEX = /0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*/;
 
 module.exports = grammar({
   name: "ply",
 
-  extras: ($) => [/[ \t\r]/],
+  extras: ($) => [/\s/, $.doc_comment, $.comment],
 
   rules: {
-    source_file: ($) => seq(optional($._line), repeat(seq("\n", optional($._line)))),
+    source_file: ($) => repeat($._item),
 
-    _line: ($) => choice($.definition, $.method, $.binding, $.place, $._rest),
+    // Round parentheses group schemes, constructors, and import/export lists.
+    group: ($) => seq("(", repeat($._item), ")"),
 
-    // `: name` or `: foreign name`.
-    definition: ($) =>
+    // `[]` is a quotation or match block.
+    quotation: ($) => seq("[", repeat($._item), "]"),
+
+    // `<>` is an array or check picture.
+    array: ($) => seq("<", repeat($._item), ">"),
+
+    // `Alias:name`, `Alias:Type`, and `Alias:Ctor>>`.
+    qualified: ($) =>
       prec(
         2,
         seq(
-          ":",
-          optional(alias($._foreign, $.keyword)),
-          field("name", $.identifier),
-          optional($._rest),
+          field("qualifier", $.type_identifier),
+          token.immediate(":"),
+          field("name", choice($.field, $.type_identifier, $.identifier)),
         ),
       ),
 
-    // `eq ( a a -- Bool )`. The name is only a method when `(` follows it.
-    method: ($) => prec(2, seq(field("name", $.identifier), $.group, optional($._rest))),
-
-    // `eq = eqInt`.
-    binding: ($) => prec(2, seq(field("name", $.identifier), "=", $.identifier)),
-
-    // `= base Num`. The indented program is later lines. A glued `=base` is a word.
-    place: ($) => prec(2, seq("=", field("name", $.identifier), optional($._rest))),
-
-    _rest: ($) => seq($._atom, repeat($._atom)),
-
-    _atom: ($) => choice($.comment, $._code),
-
-    // Round parentheses are schemes and import lists. A dot there is not a comment.
-    group: ($) => seq("(", repeat($._paren), ")"),
-
-    // `[]` is a quotation. A newline inside it is free, and `.` still comments.
-    quotation: ($) => seq("[", repeat($._nest), "]"),
-
-    record: ($) => seq("{", repeat($._nest), "}"),
-
-    // `<>` is an array. Index 0 is the left element. `<=` is not a token.
-    array: ($) => seq("<", repeat($._nest), ">"),
-
-    _paren: ($) => choice($._code, "\n", "."),
-
-    // `[]`, `{}`, and `<>` do not raise the parenthesis depth, so `.` comments there.
-    _nest: ($) => choice($._atom, ":", "\n"),
-
-    _code: ($) =>
+    _item: ($) =>
       choice(
         $.string,
-        $.number,
         $.integer,
+        $.number,
         $.stack_tail,
+        $.type_symbol,
+        $.symbol,
         $.field,
         $.boolean,
+        $.unit,
         $.keyword,
-        alias($._foreign, $.keyword),
+        $.qualified,
         $.type_identifier,
         $.operator,
-        $.place_set,
-        $.place_bind,
+        $.rune,
         $.identifier,
         $.group,
         $.quotation,
-        $.record,
         $.array,
-        "=",
-        "|",
         ",",
-        "~",
-        ";",
-        "&",
-        "#",
-        "-",
-        "@",
+        ".",
       ),
 
-    // Longer than `.`, `..`, and `..name` when those are also valid.
-    comment: ($) => token(prec(2, seq(".", /[^\n]*/))),
+    // `//` is a doc comment; `/` is an ordinary line comment. Both run to `\n`.
+    doc_comment: ($) => token(prec(2, seq("//", /[^\n]*/))),
+
+    comment: ($) => token(prec(1, seq("/", /[^\n]*/))),
 
     string: ($) => token(seq('"', repeat(choice(/[^"\\]/, /\\./)), '"')),
 
-    // `1.5`, `1e10`, `-1.5e-2`, and a bare `1`. `1n` is an integer.
-    // A trailing dot (`1.`) stays the number `1` plus a comment.
-    number: ($) => token(/-?(?:\d+\.\d+(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+|\d+)/),
+    // Decimal or based (`0b`, `0o`, `0x`) literals with optional `_` separators.
+    // `n` marks an `Int` literal (`1n`, `-0x10n`, `1_000n`).
+    integer: ($) => token(prec(2, seq(optional("-"), choice(BIN, OCT, HEX, DEC), "n"))),
 
-    integer: ($) => token(/-?\d+n/),
-
-    stack_tail: ($) => token(/\.\.[a-z_][A-Za-z0-9_]*/),
-
-    // `/name` reads a field. `+name` inserts one. `=>`, `==`, and a spaced `+` stay out.
-    field: ($) => token(choice(/\/[A-Za-z_][A-Za-z0-9_]*/, /\+[A-Za-z_][A-Za-z0-9_]*/)),
-
-    // `=name` writes the current frame. `=Alias:name` is the qualified word.
-    // The qualified form is first: a lowercase name does not swallow a colon.
-    place_set: ($) =>
+    number: ($) =>
       token(
         prec(
-          2,
-          choice(/[=][A-Z][A-Za-z0-9_]*:[A-Za-z_][A-Za-z0-9_]*/, /[=][A-Za-z_][A-Za-z0-9_]*/),
+          1,
+          seq(
+            optional("-"),
+            choice(
+              BIN,
+              OCT,
+              HEX,
+              seq(DEC, optional(seq(".", DEC)), optional(seq(/[eE]/, optional(/[+-]/), DEC))),
+            ),
+          ),
         ),
       ),
 
-    // `=>name` binds a frame. A space leaves the constraint arrow `=>`.
-    place_bind: ($) =>
+    stack_tail: ($) => token(prec(2, /\.\.[a-z_][A-Za-z0-9_]*/)),
+
+    // `.Maybe`, `.Ord`, `.M`, `.Alias:Type`
+    type_symbol: ($) =>
       token(
         prec(
           2,
-          choice(/=>[A-Z][A-Za-z0-9_]*:[A-Za-z_][A-Za-z0-9_]*/, /=>[A-Za-z_][A-Za-z0-9_]*/),
+          choice(/\.[A-Z][A-Za-z0-9_]*:[A-Z][A-Za-z0-9_]*/, /\.[A-Z][A-Za-z0-9_]*/),
         ),
       ),
+
+    // `.inc`, `.counter`, `.lte`, `.name`, `.Alias:counter`
+    symbol: ($) =>
+      token(
+        prec(
+          2,
+          choice(/\.[A-Z][A-Za-z0-9_]*:[a-z_][A-Za-z0-9_]*/, /\.[a-z_][A-Za-z0-9_]*/),
+        ),
+      ),
+
+    // `name>>` reads a field, `Ctor>>` unpacks a constructor, `>>name` replaces a field.
+    field: ($) => token(prec(2, choice(/[A-Za-z_][A-Za-z0-9_]*>>/, />>[A-Za-z_][A-Za-z0-9_]*/))),
 
     boolean: ($) => token(prec(1, choice("true", "false"))),
 
-    keyword: ($) => token(prec(1, "language")),
+    unit: ($) => token(prec(1, "unit")),
 
-    // Between `:` and the name, at most once.
-    _foreign: ($) => token(prec(1, "foreign")),
+    keyword: ($) => token(prec(1, "language")),
 
     type_identifier: ($) => token(/[A-Z][A-Za-z0-9_]*/),
 
     identifier: ($) => token(/[a-z_][A-Za-z0-9_]*/),
 
-    operator: ($) => choice("--", "->", "=>", "==", ".."),
+    operator: ($) => choice("--", "->", "=>", "..", "|"),
+
+    rune: ($) => choice("@", "~", ";", "==", "-", "*", "&", "#", "::", "**", ":", "=", "?"),
   },
 });

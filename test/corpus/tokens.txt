@@ -1,435 +1,361 @@
 ==================
-a word name follows the colon
+comments and doc comments work everywhere
 ==================
 
-: double ( Int -- Int )
-  dup iadd
+// Copy the top.
+/ note
+.double ( a -- a a ) [ / inline
+  dup // also comment
+] ::
 
-: foreign nzero ( Number -- Bool )
-
-: private hidden ( Int -- Int )
+"keep / and // inside strings"
 
 ---
 
 (source_file
-  (definition
-    name: (identifier)
-    (group
-      (type_identifier)
-      (operator)
-      (type_identifier)))
-  (identifier)
-  (identifier)
-  (definition
-    (keyword)
-    name: (identifier)
-    (group
-      (type_identifier)
-      (operator)
-      (type_identifier)))
-  (definition
-    name: (identifier)
+  (doc_comment)
+  (comment)
+  (symbol)
+  (group
     (identifier)
-    (group
-      (type_identifier)
-      (operator)
-      (type_identifier))))
-
-==================
-a class method name precedes the parentheses
-==================
-
-& Comparable a => Sortable a
-  compare ( a a -- Ordering )
-
-# Comparable Int
-  eq = eqInt
-
----
-
-(source_file
-  (type_identifier)
-  (identifier)
-  (operator)
-  (type_identifier)
-  (identifier)
-  (method
-    name: (identifier)
-    (group
-      (identifier)
-      (identifier)
-      (operator)
-      (type_identifier)))
-  (type_identifier)
-  (type_identifier)
-  (binding
-    name: (identifier)
-    (identifier)))
-
-==================
-dots inside parentheses stay syntax
-==================
-
-: map ( a b. (f a) (a -- b) -- (f b) )
-
-~ "Ply/Maybe"
-
-: dip ( ..s a -- ..t )
-
----
-
-(source_file
-  (definition
-    name: (identifier)
-    (group
-      (identifier)
-      (identifier)
-      (group
-        (identifier)
-        (identifier))
-      (group
-        (identifier)
-        (operator)
-        (identifier))
-      (operator)
-      (group
-        (identifier)
-        (identifier))))
-  (string)
-  (definition
-    name: (identifier)
-    (group
-      (stack_tail)
-      (identifier)
-      (operator)
-      (stack_tail))))
-
-==================
-a dot outside parentheses is a comment
-==================
-
-. keep -- and .
-.. Double an integer.
-: double ( Int -- Int ) . note
-"keep . this"
-
----
-
-(source_file
-  (comment)
-  (comment)
-  (definition
-    name: (identifier)
-    (group
-      (type_identifier)
-      (operator)
-      (type_identifier))
-    (comment))
+    (operator)
+    (identifier)
+    (identifier))
+  (quotation
+    (comment)
+    (identifier)
+    (doc_comment))
+  (rune)
   (string))
 
 ==================
-numbers fields and arrows
+exports, imports, aliases, and renames
 ==================
 
--42 1.5 1e10 -1n 1n 1. hidden
-/name =age
-[ x -> x ]
-< 1 2 3 >
-{ name : String }
-- Person { name : String }
-; Effect a == Effect (-- a )
+( Maybe, Just, Nothing, fromMaybe ) @
+"Data/Maybe" ( Maybe, fromMaybe .unwrap, .. ) ~
+"Data/Maybe" .M ~
+"Data/Prelude" ~
 
 ---
 
 (source_file
-  (number)
-  (number)
-  (number)
-  (integer)
-  (integer)
-  (number)
-  (comment)
-  (field)
-  (place_set)
-  (quotation
-    (identifier)
-    (operator)
-    (identifier))
-  (array
-    (number)
-    (number)
-    (number))
-  (record
-    (identifier)
-    (type_identifier))
-  (type_identifier)
-  (record
-    (identifier)
-    (type_identifier))
-  (type_identifier)
-  (identifier)
-  (operator)
-  (type_identifier)
   (group
+    (type_identifier)
+    (type_identifier)
+    (type_identifier)
+    (identifier))
+  (rune)
+  (string)
+  (group
+    (type_identifier)
+    (identifier)
+    (symbol)
+    (operator))
+  (rune)
+  (string)
+  (type_symbol)
+  (rune)
+  (string)
+  (rune))
+
+==================
+data, newtype, synonym, and foreign type declarations
+==================
+
+.Maybe ( a. Just a | Nothing ) ;
+.Person ( Person .name Str .age Num ) ;
+.Sum ( a. Sum a ) ==
+.Human ( Person ) -
+.Hub ( a. ) *
+.Gate () *
+
+---
+
+(source_file
+  (type_symbol)
+  (group
+    (identifier)
+    (type_identifier)
+    (identifier)
     (operator)
-    (identifier)))
+    (type_identifier))
+  (rune)
+  (type_symbol)
+  (group
+    (type_identifier)
+    (symbol)
+    (type_identifier)
+    (symbol)
+    (type_identifier))
+  (rune)
+  (type_symbol)
+  (group
+    (identifier)
+    (type_identifier)
+    (identifier))
+  (rune)
+  (type_symbol)
+  (group
+    (type_identifier))
+  (rune)
+  (type_symbol)
+  (group
+    (identifier))
+  (rune)
+  (type_symbol)
+  (group)
+  (rune))
 
 ==================
-module is a name
+class and instance declarations
 ==================
 
-: module ( Int -- Int )
+.Ord (
+  a. Setoid a =>
+    // True when below or equal.
+    .lte ( a a -- Bool )
+) &
+
+( Eq Int ) [ .eq eqInt ] #
+
+( Show a => Show ( Maybe a ) ) [
+  .show [
+    ( Just .. ) -> show,
+    Nothing -> drop "Nothing"
+  ]
+] #
+
+( Eq a => Eq ( Sum a ) ) == #
+( Monad Maybe ) #
 
 ---
 
 (source_file
-  (definition
-    name: (identifier)
-    (group
-      (type_identifier)
-      (operator)
-      (type_identifier))))
-
-==================
-a field colon is not a definition
-==================
-
-: person ( { name : String, age : Number } -- { name : String } )
-  /name
-
----
-
-(source_file
-  (definition
-    name: (identifier)
-    (group
-      (record
-        (identifier)
-        (type_identifier)
-        (identifier)
-        (type_identifier))
-      (operator)
-      (record
-        (identifier)
-        (type_identifier))))
-  (field))
-
-==================
-an array is not a quotation
-==================
-
-& Comparable a, Show a => Sortable a
-  compare ( a a -- Ordering )
-
-: same ( Comparable a => a a -- Bool )
-  37 =age
-  < < dup > >
-
----
-
-(source_file
-  (type_identifier)
-  (identifier)
-  (type_identifier)
-  (identifier)
-  (operator)
-  (type_identifier)
-  (identifier)
-  (method
-    name: (identifier)
+  (type_symbol)
+  (group
+    (identifier)
+    (type_identifier)
+    (identifier)
+    (operator)
+    (doc_comment)
+    (symbol)
     (group
       (identifier)
       (identifier)
       (operator)
       (type_identifier)))
-  (definition
-    name: (identifier)
+  (rune)
+  (group
+    (type_identifier)
+    (type_identifier))
+  (quotation
+    (symbol)
+    (identifier))
+  (rune)
+  (group
+    (type_identifier)
+    (identifier)
+    (operator)
+    (type_identifier)
     (group
       (type_identifier)
-      (identifier)
-      (operator)
-      (identifier)
-      (identifier)
-      (operator)
-      (type_identifier)))
-  (number)
-  (place_set)
-  (array
-    (array
-      (identifier))))
-
-==================
-empty array record and quotation
-==================
-
-[]
-{}
-<>
-
----
-
-(source_file
-  (quotation)
-  (record)
-  (array))
-
-==================
-an array pattern has a fixed length
-==================
-
-: pick ( (Array Int) -- Int )
-  < 0n
-    a > -> a
-  _ -> 0n
-
----
-
-(source_file
-  (definition
-    name: (identifier)
-    (group
+      (identifier)))
+  (quotation
+    (symbol)
+    (quotation
       (group
         (type_identifier)
-        (type_identifier))
+        (operator))
       (operator)
-      (type_identifier)))
-  (array
-    (integer)
+      (identifier)
+      (type_identifier)
+      (operator)
+      (identifier)
+      (string)))
+  (rune)
+  (group
+    (type_identifier)
+    (identifier)
+    (operator)
+    (type_identifier)
+    (group
+      (type_identifier)
+      (identifier)))
+  (rune)
+  (rune)
+  (group
+    (type_identifier)
+    (type_identifier))
+  (rune))
+
+==================
+words, foreign words, variables, updates, and checks
+==================
+
+.add ( Num Num -- Num ) **
+.inc ( Num -- Num ) [ 1 add ] ::
+[ 1 add ] .inc2 ( Num -- Num ) ::
+
+0 .counter :
+Nothing .saved ( Maybe Num ) :
+1 .counter =
+10 .Mod:counter =
+
+"inc" < 2 > [ 1 inc ] ?
+
+---
+
+(source_file
+  (symbol)
+  (group
+    (type_identifier)
+    (type_identifier)
+    (operator)
+    (type_identifier))
+  (rune)
+  (symbol)
+  (group
+    (type_identifier)
+    (operator)
+    (type_identifier))
+  (quotation
+    (number)
     (identifier))
-  (operator)
-  (identifier)
-  (identifier)
-  (operator)
-  (integer))
+  (rune)
+  (quotation
+    (number)
+    (identifier))
+  (symbol)
+  (group
+    (type_identifier)
+    (operator)
+    (type_identifier))
+  (rune)
+  (number)
+  (symbol)
+  (rune)
+  (type_identifier)
+  (symbol)
+  (group
+    (type_identifier)
+    (type_identifier))
+  (rune)
+  (number)
+  (symbol)
+  (rune)
+  (number)
+  (symbol)
+  (rune)
+  (string)
+  (array
+    (number))
+  (quotation
+    (number)
+    (identifier))
+  (rune))
 
 ==================
-language stays a keyword and match is a word
+fields, constructor unpack, qualified names, and nested arrays
 ==================
 
-language 1
-match
-  Just x -> x
+name>> >>age Sum>> M:Sum>> M:fromMaybe M:Just
+< < 1 2 > < 3 > >
+<< 1 >>
+
+---
+
+(source_file
+  (field)
+  (field)
+  (field)
+  (qualified
+    qualifier: (type_identifier)
+    name: (field))
+  (qualified
+    qualifier: (type_identifier)
+    name: (identifier))
+  (qualified
+    qualifier: (type_identifier)
+    name: (type_identifier))
+  (array
+    (array
+      (number)
+      (number))
+    (array
+      (number)))
+  (array
+    (array
+      (number))))
+
+==================
+numbers, based literals, integers, booleans, unit, and keywords
+==================
+
+0 -42 1_000 1.5_0 1e1_2 -1.5e-2
+0b1010 0B11 0o10 0xFF -0x10
+0n 1n -1n 1_000n 0b1010n -0o10n 0xFF_FFn
+true false unit language
+true_val unit_test language_ver foreign
+
+---
+
+(source_file
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (integer)
+  (integer)
+  (integer)
+  (integer)
+  (integer)
+  (integer)
+  (integer)
+  (boolean)
+  (boolean)
+  (unit)
+  (keyword)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier))
+
+==================
+stack tails, empty stack dot, and interface header
+==================
+
+language 2
+.id ( ..s a -- ..s a ) ::
+.zero ( . -- Num ) ::
+.count ( Num ) :
 
 ---
 
 (source_file
   (keyword)
   (number)
-  (identifier)
-  (type_identifier)
-  (identifier)
-  (operator)
-  (identifier))
-
-==================
-a foreign word and a field insert
-==================
-
-: foreign length ( (Array a) -- Num )
-
-: secret ( Str -- Str )
-  /name =age +city
-
-: open ( { name : Str | r } -- Str )
-
----
-
-(source_file
-  (definition
-    (keyword)
-    name: (identifier)
-    (group
-      (group
-        (type_identifier)
-        (identifier))
-      (operator)
-      (type_identifier)))
-  (definition
-    name: (identifier)
-    (group
-      (type_identifier)
-      (operator)
-      (type_identifier)))
-  (field)
-  (place_set)
-  (field)
-  (definition
-    name: (identifier)
-    (group
-      (record
-        (identifier)
-        (type_identifier)
-        (identifier))
-      (operator)
-      (type_identifier))))
-
-==================
-a place declares one frame and the glued words use it
-==================
-
-.. The current base.
-= base Num
-  10
-
-: bumped ( -- Num )
-  base 1 add dup =base
-
-: sample ( -- Num )
-  20 [ 3 [ scaled ] =>scale ] =>base
-
-: qualified ( Num -- Num )
-  dup =Alias:base [ Alias:base ] =>Alias:base
-
-eq = eqInt
-Comparable a => Sortable a
-
----
-
-(source_file
-  (comment)
-  (place
-    name: (identifier)
+  (symbol)
+  (group
+    (stack_tail)
+    (identifier)
+    (operator)
+    (stack_tail)
+    (identifier))
+  (rune)
+  (symbol)
+  (group
+    (operator)
     (type_identifier))
-  (number)
-  (definition
-    name: (identifier)
-    (group
-      (operator)
-      (type_identifier)))
-  (identifier)
-  (number)
-  (identifier)
-  (identifier)
-  (place_set)
-  (definition
-    name: (identifier)
-    (group
-      (operator)
-      (type_identifier)))
-  (number)
-  (quotation
-    (number)
-    (quotation
-      (identifier))
-    (place_bind))
-  (place_bind)
-  (definition
-    name: (identifier)
-    (group
-      (type_identifier)
-      (operator)
-      (type_identifier)))
-  (identifier)
-  (place_set)
-  (quotation
-    (type_identifier)
-    (identifier))
-  (place_bind)
-  (binding
-    name: (identifier)
-    (identifier))
-  (type_identifier)
-  (identifier)
-  (operator)
-  (type_identifier)
-  (identifier))
+  (rune)
+  (symbol)
+  (group
+    (type_identifier))
+  (rune))
