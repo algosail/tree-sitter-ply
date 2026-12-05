@@ -1,5 +1,5 @@
 // Highlight grammar for Ply v2. The Ply compiler accepts or rejects programs.
-// Whitespace and newlines are free everywhere. `/` and `//` comment to the end
+// Whitespace and newlines are free everywhere. `'` and `''` comment to the end
 // of the line everywhere outside string literals. Declaration names, class
 // methods, field labels, variable targets, and import aliases start with `.`.
 // `()` groups schemes and lists, `[]` is a quotation or match block, and `<>`
@@ -63,10 +63,10 @@ module.exports = grammar({
         ".",
       ),
 
-    // `//` is a doc comment; `/` is an ordinary line comment. Both run to `\n`.
-    doc_comment: ($) => token(prec(2, seq("//", /[^\n]*/))),
+    // `''` is a doc comment; `'` is an ordinary line comment. Both run to `\n`.
+    doc_comment: ($) => token(prec(2, seq("''", /[^\n]*/))),
 
-    comment: ($) => token(prec(1, seq("/", /[^\n]*/))),
+    comment: ($) => token(prec(1, seq("'", /[^\n]*/))),
 
     string: ($) => token(seq('"', repeat(choice(/[^"\\]/, /\\./)), '"')),
 

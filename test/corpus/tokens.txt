@@ -2,13 +2,13 @@
 comments and doc comments work everywhere
 ==================
 
-// Copy the top.
-/ note
-.double ( a -- a a ) [ / inline
-  dup // also comment
+'' Copy the top.
+' note
+.double ( a -- a a ) [ ' inline
+  dup '' also comment
 ] ::
 
-"keep / and // inside strings"
+"keep ' and '' inside strings"
 
 ---
 
@@ -113,7 +113,7 @@ class and instance declarations
 
 .Ord (
   a. Setoid a =>
-    // True when below or equal.
+    '' True when below or equal.
     .lte ( a a -- Bool )
 ) &
 
