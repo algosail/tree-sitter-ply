@@ -4,9 +4,9 @@ comments and doc comments work everywhere
 
 '' Copy the top.
 ' note
-.double ( a -- a a ) [ ' inline
+..def double ( a -- a a ) ' inline
   dup '' also comment
-] ::
+;
 
 "keep ' and '' inside strings"
 
@@ -15,257 +15,316 @@ comments and doc comments work everywhere
 (source_file
   (doc_comment)
   (comment)
-  (symbol)
+  (directive)
+  (identifier)
   (group
     (identifier)
     (operator)
     (identifier)
     (identifier))
-  (quotation
-    (comment)
-    (identifier)
-    (doc_comment))
+  (comment)
+  (identifier)
+  (doc_comment)
   (rune)
   (string))
 
 ==================
-exports, imports, aliases, and renames
+imports, re-exports, aliases, and renames
 ==================
 
-( Maybe, Just, Nothing, fromMaybe ) @
-"Data/Maybe" ( Maybe, fromMaybe .unwrap, .. ) ~
-"Data/Maybe" .M ~
-"Data/Prelude" ~
+.use "@plylang/prelude" * ;
+.use "Data/Maybe" Maybe fromMaybe .unwrap ;
+.use "Data/Map" .M ;
+.use "Data/Num" ;
+..use "Data/Either" * ;
 
 ---
 
 (source_file
-  (group
-    (type_identifier)
-    (type_identifier)
-    (type_identifier)
-    (identifier))
-  (rune)
+  (directive)
   (string)
-  (group
-    (type_identifier)
-    (identifier)
-    (symbol)
-    (operator))
   (rune)
+  (rune)
+  (directive)
+  (string)
+  (type_identifier)
+  (identifier)
+  (symbol)
+  (rune)
+  (directive)
   (string)
   (type_symbol)
   (rune)
+  (directive)
   (string)
+  (rune)
+  (directive)
+  (string)
+  (rune)
   (rune))
 
 ==================
-data, newtype, synonym, and foreign type declarations
+data, opaque, newtype, alias, and foreign declarations
 ==================
 
-.Maybe ( a. Just a | Nothing ) ;
-.Person ( Person .name Str .age Num ) ;
-.Sum ( a. Sum a ) ==
-.Human ( Person ) -
-.Hub ( a. ) *
-.Gate () *
+..data Maybe a | Just a | Nothing ;
+..opaque User .id Str .name Str ;
+..opaque Tag = Num ;
+..newtype Age = Num ;
+.newtype Meters | MkMeters Num ;
+..alias AppCtx = Context AppState ;
+..foreign Element ;
+.foreign Promise a ;
+.foreign eqNum ( Num Num -- Bool ) ;
 
 ---
 
 (source_file
-  (type_symbol)
+  (directive)
+  (type_identifier)
+  (identifier)
+  (operator)
+  (type_identifier)
+  (identifier)
+  (operator)
+  (type_identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (symbol)
+  (type_identifier)
+  (symbol)
+  (type_identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (rune)
+  (type_identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (rune)
+  (type_identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (operator)
+  (type_identifier)
+  (type_identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (rune)
+  (type_identifier)
+  (type_identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (identifier)
+  (rune)
+  (directive)
+  (identifier)
   (group
-    (identifier)
     (type_identifier)
-    (identifier)
+    (type_identifier)
     (operator)
     (type_identifier))
-  (rune)
-  (type_symbol)
-  (group
-    (type_identifier)
-    (symbol)
-    (type_identifier)
-    (symbol)
-    (type_identifier))
-  (rune)
-  (type_symbol)
-  (group
-    (identifier)
-    (type_identifier)
-    (identifier))
-  (rune)
-  (type_symbol)
-  (group
-    (type_identifier))
-  (rune)
-  (type_symbol)
-  (group
-    (identifier))
-  (rune)
-  (type_symbol)
-  (group)
   (rune))
 
 ==================
 class and instance declarations
 ==================
 
-.Ord (
-  a. Setoid a =>
-    '' True when below or equal.
-    .lte ( a a -- Bool )
-) &
+..class Eq a => Ord a
+  '' Compare two values.
+  .compare ( a a -- Ordering ) ;
 
-( Eq Int ) [ .eq eqInt ] #
+.impl Eq Int .eq eqInt ;
 
-( Show a => Show ( Maybe a ) ) [
+.impl Show a => Show ( Maybe a )
   .show [
     ( Just .. ) -> show,
     Nothing -> drop "Nothing"
-  ]
-] #
+  ] ;
 
-( Eq a => Eq ( Sum a ) ) == #
-( Monad Maybe ) #
+.impl Eq Age == ;
+.impl Monad Maybe ;
 
 ---
 
 (source_file
-  (type_symbol)
+  (directive)
+  (type_identifier)
+  (identifier)
+  (operator)
+  (type_identifier)
+  (identifier)
+  (doc_comment)
+  (symbol)
   (group
     (identifier)
-    (type_identifier)
     (identifier)
     (operator)
-    (doc_comment)
-    (symbol)
-    (group
-      (identifier)
-      (identifier)
-      (operator)
-      (type_identifier)))
+    (type_identifier))
   (rune)
+  (directive)
+  (type_identifier)
+  (type_identifier)
+  (symbol)
+  (identifier)
+  (rune)
+  (directive)
+  (type_identifier)
+  (identifier)
+  (operator)
+  (type_identifier)
   (group
     (type_identifier)
-    (type_identifier))
-  (quotation
-    (symbol)
     (identifier))
-  (rune)
-  (group
-    (type_identifier)
-    (identifier)
-    (operator)
-    (type_identifier)
-    (group
-      (type_identifier)
-      (identifier)))
+  (symbol)
   (quotation
-    (symbol)
-    (quotation
-      (group
-        (type_identifier)
-        (operator))
-      (operator)
-      (identifier)
-      (type_identifier)
-      (operator)
-      (identifier)
-      (string)))
-  (rune)
-  (group
-    (type_identifier)
-    (identifier)
-    (operator)
-    (type_identifier)
     (group
       (type_identifier)
-      (identifier)))
-  (rune)
-  (rune)
-  (group
+      (operator))
+    (operator)
+    (identifier)
     (type_identifier)
-    (type_identifier))
+    (operator)
+    (identifier)
+    (string))
+  (rune)
+  (directive)
+  (type_identifier)
+  (type_identifier)
+  (rune)
+  (rune)
+  (directive)
+  (type_identifier)
+  (type_identifier)
   (rune))
 
 ==================
-words, foreign words, variables, updates, and checks
+words, vals, vars, run, local variables, and tests
 ==================
 
-.add ( Num Num -- Num ) **
-.inc ( Num -- Num ) [ 1 add ] ::
-[ 1 add ] .inc2 ( Num -- Num ) ::
+.def inc ( Num -- Num ) 1 add ;
+.def inc2 ( Num -- Num ) = 1 [ add ] cons ;
+.def toStr ( Bool -- Str )
+  true -> drop "true",
+  false -> drop "false" ;
 
-0 .counter :
-Nothing .saved ( Maybe Num ) :
-1 .counter =
-10 .Mod:counter =
+.val maxCount ( Num ) 100 ;
+.var counter ( Num ) 0 ;
+.run
+  42 .x :
+  10 .x =
+  1 .Mod/counter = ;
 
-"inc" < 2 > [ 1 inc ] ?
+.test "inc" < 2 > 1 inc ;
+.example "inc ex" < 2 > 1 inc ;
 
 ---
 
 (source_file
-  (symbol)
+  (directive)
+  (identifier)
   (group
     (type_identifier)
+    (operator)
+    (type_identifier))
+  (number)
+  (identifier)
+  (rune)
+  (directive)
+  (identifier)
+  (group
     (type_identifier)
     (operator)
     (type_identifier))
   (rune)
-  (symbol)
-  (group
-    (type_identifier)
-    (operator)
-    (type_identifier))
+  (number)
   (quotation
-    (number)
     (identifier))
+  (identifier)
   (rune)
-  (quotation
-    (number)
-    (identifier))
-  (symbol)
+  (directive)
+  (identifier)
   (group
     (type_identifier)
     (operator)
     (type_identifier))
+  (boolean)
+  (operator)
+  (identifier)
+  (string)
+  (boolean)
+  (operator)
+  (identifier)
+  (string)
   (rune)
-  (number)
-  (symbol)
-  (rune)
-  (type_identifier)
-  (symbol)
+  (directive)
+  (identifier)
   (group
-    (type_identifier)
     (type_identifier))
+  (number)
   (rune)
+  (directive)
+  (identifier)
+  (group
+    (type_identifier))
+  (number)
+  (rune)
+  (directive)
   (number)
   (symbol)
   (rune)
   (number)
   (symbol)
   (rune)
+  (number)
+  (symbol)
+  (rune)
+  (rune)
+  (directive)
   (string)
   (array
     (number))
-  (quotation
-    (number)
-    (identifier))
+  (number)
+  (identifier)
+  (rune)
+  (directive)
+  (string)
+  (array
+    (number))
+  (number)
+  (identifier)
   (rune))
 
 ==================
-fields, constructor unpack, qualified names, and nested arrays
+records, fields, constructor unpack, qualified names, and nested arrays
 ==================
 
-name>> >>age Sum>> M:Sum>> M:fromMaybe M:Just
+{ "u1" .id "Ada" .name } User
+{ "Grace" .name } >>
+name>> >>age Sum>> M/Sum>> M/fromMaybe M/Just
 < < 1 2 > < 3 > >
-<< 1 >>
 
 ---
 
 (source_file
+  (record
+    (string)
+    (symbol)
+    (string)
+    (symbol))
+  (type_identifier)
+  (record
+    (string)
+    (symbol))
+  (rune)
   (field)
   (field)
   (field)
@@ -283,20 +342,19 @@ name>> >>age Sum>> M:Sum>> M:fromMaybe M:Just
       (number)
       (number))
     (array
-      (number)))
-  (array
-    (array
       (number))))
 
 ==================
-numbers, based literals, integers, booleans, unit, and keywords
+numbers, based literals, integers, booleans, unit, and directive boundaries
 ==================
 
 0 -42 1_000 1.5_0 1e1_2 -1.5e-2
 0b1010 0B11 0o10 0xFF -0x10
 0n 1n -1n 1_000n 0b1010n -0o10n 0xFF_FFn
-true false unit language
-true_val unit_test language_ver foreign
+true false unit
+true_val unit_test language foreign
+.def .default .data .data_id .use .user .val .value .pub .opaque
+..def ..default ..opaque ..opaque_id ..data ..data_id ..use ..user ..val ..value ..var ..newtype ..alias ..class ..foreign ..s
 
 ---
 
@@ -322,27 +380,54 @@ true_val unit_test language_ver foreign
   (boolean)
   (boolean)
   (unit)
-  (keyword)
   (identifier)
   (identifier)
   (identifier)
-  (identifier))
+  (identifier)
+  (directive)
+  (symbol)
+  (directive)
+  (symbol)
+  (directive)
+  (symbol)
+  (directive)
+  (symbol)
+  (symbol)
+  (symbol)
+  (directive)
+  (stack_tail)
+  (directive)
+  (stack_tail)
+  (directive)
+  (stack_tail)
+  (directive)
+  (stack_tail)
+  (directive)
+  (stack_tail)
+  (directive)
+  (directive)
+  (directive)
+  (directive)
+  (directive)
+  (stack_tail))
 
 ==================
 stack tails, empty stack dot, and interface header
 ==================
 
-language 2
-.id ( ..s a -- ..s a ) ::
-.zero ( . -- Num ) ::
-.count ( Num ) :
+.language 3 ;
+.def id ( ..s a -- ..s a ) ;
+.def zero ( . -- Num ) ;
+.val count ( Num ) ;
 
 ---
 
 (source_file
-  (keyword)
+  (directive)
   (number)
-  (symbol)
+  (rune)
+  (directive)
+  (identifier)
   (group
     (stack_tail)
     (identifier)
@@ -350,12 +435,14 @@ language 2
     (stack_tail)
     (identifier))
   (rune)
-  (symbol)
+  (directive)
+  (identifier)
   (group
     (operator)
     (type_identifier))
   (rune)
-  (symbol)
+  (directive)
+  (identifier)
   (group
     (type_identifier))
   (rune))

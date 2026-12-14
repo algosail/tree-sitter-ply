@@ -16,6 +16,10 @@
           "named": true
         },
         {
+          "type": "directive",
+          "named": true
+        },
+        {
           "type": "field",
           "named": true
         },
@@ -32,10 +36,6 @@
           "named": true
         },
         {
-          "type": "keyword",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -49,6 +49,10 @@
         },
         {
           "type": "quotation",
+          "named": true
+        },
+        {
+          "type": "record",
           "named": true
         },
         {
@@ -99,6 +103,10 @@
           "named": true
         },
         {
+          "type": "directive",
+          "named": true
+        },
+        {
           "type": "field",
           "named": true
         },
@@ -115,10 +123,6 @@
           "named": true
         },
         {
-          "type": "keyword",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -132,6 +136,10 @@
         },
         {
           "type": "quotation",
+          "named": true
+        },
+        {
+          "type": "record",
           "named": true
         },
         {
@@ -221,6 +229,10 @@
           "named": true
         },
         {
+          "type": "directive",
+          "named": true
+        },
+        {
           "type": "field",
           "named": true
         },
@@ -237,7 +249,90 @@
           "named": true
         },
         {
-          "type": "keyword",
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "qualified",
+          "named": true
+        },
+        {
+          "type": "quotation",
+          "named": true
+        },
+        {
+          "type": "record",
+          "named": true
+        },
+        {
+          "type": "rune",
+          "named": true
+        },
+        {
+          "type": "stack_tail",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "symbol",
+          "named": true
+        },
+        {
+          "type": "type_identifier",
+          "named": true
+        },
+        {
+          "type": "type_symbol",
+          "named": true
+        },
+        {
+          "type": "unit",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "record",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "array",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "field",
+          "named": true
+        },
+        {
+          "type": "group",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
           "named": true
         },
         {
@@ -254,6 +349,10 @@
         },
         {
           "type": "quotation",
+          "named": true
+        },
+        {
+          "type": "record",
           "named": true
         },
         {
@@ -310,6 +409,10 @@
           "named": true
         },
         {
+          "type": "directive",
+          "named": true
+        },
+        {
           "type": "field",
           "named": true
         },
@@ -326,10 +429,6 @@
           "named": true
         },
         {
-          "type": "keyword",
-          "named": true
-        },
-        {
           "type": "number",
           "named": true
         },
@@ -343,6 +442,10 @@
         },
         {
           "type": "quotation",
+          "named": true
+        },
+        {
+          "type": "record",
           "named": true
         },
         {
@@ -377,14 +480,6 @@
     }
   },
   {
-    "type": "#",
-    "named": false
-  },
-  {
-    "type": "&",
-    "named": false
-  },
-  {
     "type": "(",
     "named": false
   },
@@ -397,15 +492,7 @@
     "named": false
   },
   {
-    "type": "**",
-    "named": false
-  },
-  {
     "type": ",",
-    "named": false
-  },
-  {
-    "type": "-",
     "named": false
   },
   {
@@ -425,11 +512,11 @@
     "named": false
   },
   {
-    "type": ":",
+    "type": "/",
     "named": false
   },
   {
-    "type": "::",
+    "type": ":",
     "named": false
   },
   {
@@ -457,11 +544,7 @@
     "named": false
   },
   {
-    "type": "?",
-    "named": false
-  },
-  {
-    "type": "@",
+    "type": ">>",
     "named": false
   },
   {
@@ -482,6 +565,10 @@
     "extra": true
   },
   {
+    "type": "directive",
+    "named": true
+  },
+  {
     "type": "doc_comment",
     "named": true,
     "extra": true
@@ -496,10 +583,6 @@
   },
   {
     "type": "integer",
-    "named": true
-  },
-  {
-    "type": "keyword",
     "named": true
   },
   {
@@ -531,11 +614,15 @@
     "named": true
   },
   {
+    "type": "{",
+    "named": false
+  },
+  {
     "type": "|",
     "named": false
   },
   {
-    "type": "~",
+    "type": "}",
     "named": false
   }
 ]

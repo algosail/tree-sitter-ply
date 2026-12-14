@@ -1,10 +1,13 @@
-// Highlight grammar for Ply v2. The Ply compiler accepts or rejects programs.
+// Highlight grammar for Ply v3. The Ply compiler accepts or rejects programs.
 // Whitespace and newlines are free everywhere. `'` and `''` comment to the end
-// of the line everywhere outside string literals. Declaration names, class
-// methods, field labels, variable targets, and import aliases start with `.`.
-// `()` groups schemes and lists, `[]` is a quotation or match block, and `<>`
-// is an array or check picture. `name>>` / `Ctor>>` read a field or unpack a
-// constructor; `>>name` replaces a field.
+// of the line everywhere outside string literals. Top-level directives start
+// with `.` (private: `.def`, `.data`, ...) or `..` (public: `..def`, `..data`,
+// `..opaque`, ...) and end with `;`. Symbols (`.name`,
+// `.Type`) name methods, record fields, variable targets, renames, and module
+// aliases. `()` groups schemes and type applications, `[]` is a quotation or
+// match block, `{}` is a record literal or update, and `<>` is an array or test
+// picture. `name>>` / `Ctor>>` read a field or unpack a constructor; `>>name`
+// replaces a field; `>>` applies a `{}` record update.
 
 const DEC = /[0-9](?:_?[0-9])*/;
 const BIN = /0[bB][01](?:_?[01])*/;
@@ -19,22 +22,25 @@ module.exports = grammar({
   rules: {
     source_file: ($) => repeat($._item),
 
-    // Round parentheses group schemes, constructors, and import/export lists.
+    // Round parentheses group schemes and type applications.
     group: ($) => seq("(", repeat($._item), ")"),
 
     // `[]` is a quotation or match block.
     quotation: ($) => seq("[", repeat($._item), "]"),
 
-    // `<>` is an array or check picture.
+    // `{}` is a record literal or multi-field update.
+    record: ($) => seq("{", repeat($._item), "}"),
+
+    // `<>` is an array or test picture.
     array: ($) => seq("<", repeat($._item), ">"),
 
-    // `Alias:name`, `Alias:Type`, and `Alias:Ctor>>`.
+    // `Alias/name`, `Alias/Type`, and `Alias/Ctor>>`.
     qualified: ($) =>
       prec(
         2,
         seq(
           field("qualifier", $.type_identifier),
-          token.immediate(":"),
+          token.immediate("/"),
           field("name", choice($.field, $.type_identifier, $.identifier)),
         ),
       ),
@@ -44,13 +50,13 @@ module.exports = grammar({
         $.string,
         $.integer,
         $.number,
+        $.directive,
         $.stack_tail,
         $.type_symbol,
         $.symbol,
         $.field,
         $.boolean,
         $.unit,
-        $.keyword,
         $.qualified,
         $.type_identifier,
         $.operator,
@@ -58,6 +64,7 @@ module.exports = grammar({
         $.identifier,
         $.group,
         $.quotation,
+        $.record,
         $.array,
         ",",
         ".",
@@ -90,23 +97,57 @@ module.exports = grammar({
         ),
       ),
 
+    // Ply v3 top-level and local directives.
+    directive: ($) =>
+      token(
+        prec(
+          2,
+          choice(
+            "..use",
+            "..def",
+            "..val",
+            "..var",
+            "..data",
+            "..newtype",
+            "..opaque",
+            "..alias",
+            "..class",
+            "..foreign",
+            ".use",
+            ".def",
+            ".val",
+            ".var",
+            ".run",
+            ".data",
+            ".newtype",
+            ".alias",
+            ".class",
+            ".impl",
+            ".foreign",
+            ".test",
+            ".example",
+            ".language",
+          ),
+        ),
+      ),
+
     stack_tail: ($) => token(prec(2, /\.\.[a-z_][A-Za-z0-9_]*/)),
 
-    // `.Maybe`, `.Ord`, `.M`, `.Alias:Type`
+    // `.Maybe`, `.Ord`, `.M`, `.Alias/Type`
     type_symbol: ($) =>
       token(
         prec(
           2,
-          choice(/\.[A-Z][A-Za-z0-9_]*:[A-Z][A-Za-z0-9_]*/, /\.[A-Z][A-Za-z0-9_]*/),
+          choice(/\.[A-Z][A-Za-z0-9_]*\/[A-Z][A-Za-z0-9_]*/, /\.[A-Z][A-Za-z0-9_]*/),
         ),
       ),
 
-    // `.inc`, `.counter`, `.lte`, `.name`, `.Alias:counter`
+    // `.inc`, `.counter`, `.lte`, `.name`, `.Alias/counter`
     symbol: ($) =>
       token(
         prec(
           2,
-          choice(/\.[A-Z][A-Za-z0-9_]*:[a-z_][A-Za-z0-9_]*/, /\.[a-z_][A-Za-z0-9_]*/),
+          choice(/\.[A-Z][A-Za-z0-9_]*\/[a-z_][A-Za-z0-9_]*/, /\.[a-z_][A-Za-z0-9_]*/),
         ),
       ),
 
@@ -117,14 +158,12 @@ module.exports = grammar({
 
     unit: ($) => token(prec(1, "unit")),
 
-    keyword: ($) => token(prec(1, "language")),
-
     type_identifier: ($) => token(/[A-Z][A-Za-z0-9_]*/),
 
     identifier: ($) => token(/[a-z_][A-Za-z0-9_]*/),
 
     operator: ($) => choice("--", "->", "=>", "..", "|"),
 
-    rune: ($) => choice("@", "~", ";", "==", "-", "*", "&", "#", "::", "**", ":", "=", "?"),
+    rune: ($) => choice(";", "==", "=", ":", "*", ">>"),
   },
 });

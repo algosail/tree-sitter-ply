@@ -49,6 +49,26 @@
         }
       ]
     },
+    "record": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_item"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
     "array": {
       "type": "SEQ",
       "members": [
@@ -87,7 +107,7 @@
             "type": "IMMEDIATE_TOKEN",
             "content": {
               "type": "STRING",
-              "value": ":"
+              "value": "/"
             }
           },
           {
@@ -131,6 +151,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "directive"
+        },
+        {
+          "type": "SYMBOL",
           "name": "stack_tail"
         },
         {
@@ -152,10 +176,6 @@
         {
           "type": "SYMBOL",
           "name": "unit"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "keyword"
         },
         {
           "type": "SYMBOL",
@@ -184,6 +204,10 @@
         {
           "type": "SYMBOL",
           "name": "quotation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "record"
         },
         {
           "type": "SYMBOL",
@@ -424,6 +448,114 @@
         }
       }
     },
+    "directive": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "..use"
+            },
+            {
+              "type": "STRING",
+              "value": "..def"
+            },
+            {
+              "type": "STRING",
+              "value": "..val"
+            },
+            {
+              "type": "STRING",
+              "value": "..var"
+            },
+            {
+              "type": "STRING",
+              "value": "..data"
+            },
+            {
+              "type": "STRING",
+              "value": "..newtype"
+            },
+            {
+              "type": "STRING",
+              "value": "..opaque"
+            },
+            {
+              "type": "STRING",
+              "value": "..alias"
+            },
+            {
+              "type": "STRING",
+              "value": "..class"
+            },
+            {
+              "type": "STRING",
+              "value": "..foreign"
+            },
+            {
+              "type": "STRING",
+              "value": ".use"
+            },
+            {
+              "type": "STRING",
+              "value": ".def"
+            },
+            {
+              "type": "STRING",
+              "value": ".val"
+            },
+            {
+              "type": "STRING",
+              "value": ".var"
+            },
+            {
+              "type": "STRING",
+              "value": ".run"
+            },
+            {
+              "type": "STRING",
+              "value": ".data"
+            },
+            {
+              "type": "STRING",
+              "value": ".newtype"
+            },
+            {
+              "type": "STRING",
+              "value": ".alias"
+            },
+            {
+              "type": "STRING",
+              "value": ".class"
+            },
+            {
+              "type": "STRING",
+              "value": ".impl"
+            },
+            {
+              "type": "STRING",
+              "value": ".foreign"
+            },
+            {
+              "type": "STRING",
+              "value": ".test"
+            },
+            {
+              "type": "STRING",
+              "value": ".example"
+            },
+            {
+              "type": "STRING",
+              "value": ".language"
+            }
+          ]
+        }
+      }
+    },
     "stack_tail": {
       "type": "TOKEN",
       "content": {
@@ -445,7 +577,7 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "\\.[A-Z][A-Za-z0-9_]*:[A-Z][A-Za-z0-9_]*"
+              "value": "\\.[A-Z][A-Za-z0-9_]*\\/[A-Z][A-Za-z0-9_]*"
             },
             {
               "type": "PATTERN",
@@ -465,7 +597,7 @@
           "members": [
             {
               "type": "PATTERN",
-              "value": "\\.[A-Z][A-Za-z0-9_]*:[a-z_][A-Za-z0-9_]*"
+              "value": "\\.[A-Z][A-Za-z0-9_]*\\/[a-z_][A-Za-z0-9_]*"
             },
             {
               "type": "PATTERN",
@@ -526,17 +658,6 @@
         }
       }
     },
-    "keyword": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "STRING",
-          "value": "language"
-        }
-      }
-    },
     "type_identifier": {
       "type": "TOKEN",
       "content": {
@@ -581,14 +702,6 @@
       "members": [
         {
           "type": "STRING",
-          "value": "@"
-        },
-        {
-          "type": "STRING",
-          "value": "~"
-        },
-        {
-          "type": "STRING",
           "value": ";"
         },
         {
@@ -597,27 +710,7 @@
         },
         {
           "type": "STRING",
-          "value": "-"
-        },
-        {
-          "type": "STRING",
-          "value": "*"
-        },
-        {
-          "type": "STRING",
-          "value": "&"
-        },
-        {
-          "type": "STRING",
-          "value": "#"
-        },
-        {
-          "type": "STRING",
-          "value": "::"
-        },
-        {
-          "type": "STRING",
-          "value": "**"
+          "value": "="
         },
         {
           "type": "STRING",
@@ -625,11 +718,11 @@
         },
         {
           "type": "STRING",
-          "value": "="
+          "value": "*"
         },
         {
           "type": "STRING",
-          "value": "?"
+          "value": ">>"
         }
       ]
     }
